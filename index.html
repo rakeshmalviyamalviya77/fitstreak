@@ -6,27 +6,22 @@
   <title>FitStreak — Student Activity Tracker</title>
   <script src="https://tailwindcss.com"></script>
   <script src="https://jsdelivr.net"></script>
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen pb-12">
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-12 font-sans">
 
-  <!-- Header -->
-  <header class="bg-indigo-600 text-white shadow-md">
-    <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+  <!-- Top Navigation Bar -->
+  <header class="bg-indigo-600 text-white shadow">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-bold tracking-tight flex items-center gap-2">
-          ⚡ FitStreak
-        </h1>
-        <p class="text-indigo-100 text-sm">Make daily movement visible &amp; build your weekly habit</p>
+        <h1 class="text-2xl font-bold tracking-tight">⚡ FitStreak</h1>
+        <p class="text-indigo-100 text-xs sm:text-sm">Student Fitness &amp; Daily Movement Tracker</p>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="loadSampleData()" class="text-xs bg-indigo-500 hover:bg-indigo-400 text-white px-3 py-1.5 rounded-lg transition">
+        <button type="button" onclick="loadSampleData(true)" class="text-xs font-medium bg-indigo-500 hover:bg-indigo-400 text-white px-3 py-1.5 rounded-lg transition">
           Load Sample Data
         </button>
-        <button onclick="clearAllData()" class="text-xs bg-indigo-800 hover:bg-indigo-900 text-indigo-100 px-3 py-1.5 rounded-lg transition">
-          Reset
+        <button type="button" onclick="clearAllData()" class="text-xs font-medium bg-indigo-800 hover:bg-indigo-900 text-indigo-100 px-3 py-1.5 rounded-lg transition">
+          Clear All
         </button>
       </div>
     </div>
@@ -34,98 +29,115 @@
 
   <main class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
 
-    <!-- F6: Smart Alerts Banner -->
-    <section id="alerts-container" class="space-y-2"></section>
+    <!-- F6: Smart Alerts Section -->
+    <section id="alerts-box" class="space-y-2"></section>
 
-    <!-- F5: Weekly Goal & Key Metrics Dashboard -->
+    <!-- F5: Weekly Goal & Dashboard -->
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
         <div>
-          <h2 class="text-lg font-bold text-slate-800">Last 7 Days Overview</h2>
+          <h2 class="text-lg font-bold text-slate-900">This Week's Dashboard (Last 7 Days)</h2>
           <p class="text-xs text-slate-500">Includes today and the previous 6 days</p>
         </div>
-        <!-- Goal Input -->
-        <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
-          <label for="weekly-goal" class="text-xs font-semibold text-slate-600">Weekly Goal (mins):</label>
-          <input type="number" id="weekly-goal" min="10" max="5000" value="300"
-            onchange="updateGoal()"
+        <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+          <label for="goal-input" class="text-xs font-semibold text-slate-600">Weekly Goal (mins):</label>
+          <input type="number" id="goal-input" min="10" max="5000" value="300" onchange="updateGoal()"
             class="w-20 px-2 py-1 text-sm font-bold text-indigo-700 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
       </div>
 
-      <!-- Key Metrics Cards -->
+      <!-- 3 Key Stat Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-        <div class="bg-indigo-50/70 rounded-xl p-4 border border-indigo-100">
-          <p class="text-xs font-medium text-indigo-600 uppercase">Active Minutes (7d)</p>
-          <p class="text-3xl font-extrabold text-indigo-950 mt-1"><span id="stat-minutes">0</span> <span class="text-sm font-normal text-indigo-700">mins</span></p>
+        <div class="bg-indigo-50 rounded-xl p-4 border border-indigo-100">
+          <p class="text-xs font-semibold text-indigo-600 uppercase">Active Minutes (7 Days)</p>
+          <p class="text-3xl font-extrabold text-indigo-950 mt-1"><span id="stat-mins">0</span> <span class="text-sm font-normal text-indigo-700">mins</span></p>
         </div>
-        <div class="bg-emerald-50/70 rounded-xl p-4 border border-emerald-100">
-          <p class="text-xs font-medium text-emerald-600 uppercase">Active Days (7d)</p>
+        <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-100">
+          <p class="text-xs font-semibold text-emerald-600 uppercase">Active Days (7 Days)</p>
           <p class="text-3xl font-extrabold text-emerald-950 mt-1"><span id="stat-days">0</span> <span class="text-sm font-normal text-emerald-700">/ 7 days</span></p>
         </div>
-        <div class="bg-amber-50/70 rounded-xl p-4 border border-amber-100">
-          <p class="text-xs font-medium text-amber-600 uppercase">Avg Energy After</p>
+        <div class="bg-amber-50 rounded-xl p-4 border border-amber-100">
+          <p class="text-xs font-semibold text-amber-600 uppercase">Avg Energy After</p>
           <p class="text-3xl font-extrabold text-amber-950 mt-1"><span id="stat-energy">0.0</span> <span class="text-sm font-normal text-amber-700">/ 5</span></p>
         </div>
       </div>
 
-      <!-- Progress Bar -->
+      <!-- Weekly Goal Progress Bar -->
       <div class="mt-5">
         <div class="flex justify-between text-xs font-semibold mb-1.5">
-          <span class="text-slate-600">Weekly Target Progress</span>
-          <span id="progress-text" class="text-indigo-600">0 / 300 mins (0%)</span>
+          <span class="text-slate-600">Progress Towards Weekly Target</span>
+          <span id="progress-label" class="text-indigo-600">0 / 300 mins (0%)</span>
         </div>
         <div class="w-full bg-slate-200 rounded-full h-3.5 overflow-hidden">
-          <div id="progress-bar" class="bg-indigo-600 h-3.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          <div id="progress-fill" class="bg-indigo-600 h-3.5 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
-      <!-- Chart & Bonus Streak Badge -->
+      <!-- Chart + Bonus Streak Badge -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6 pt-5 border-t border-slate-100 items-center">
         <div class="md:col-span-2">
           <h3 class="text-sm font-bold text-slate-700 mb-2">Minutes by Activity Type (Last 7 Days)</h3>
-          <div class="h-48 relative">
-            <canvas id="activityChart"></canvas>
+          <div class="h-52 w-full relative">
+            <canvas id="activity-chart"></canvas>
           </div>
         </div>
-        <!-- Bonus: Streak & Milestone Card -->
         <div class="bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-xl p-4 flex flex-col justify-between h-full">
           <div>
-            <span class="text-xs uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full font-semibold">Bonus Milestone</span>
-            <h4 class="text-lg font-bold mt-2" id="badge-title">Starter Mover</h4>
-            <p class="text-xs text-indigo-100 mt-1" id="badge-desc">Log your first activity to start building momentum!</p>
+            <span class="text-[11px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full font-semibold">Bonus Badge</span>
+            <h4 id="badge-name" class="text-lg font-bold mt-2">Starter Mover</h4>
+            <p id="badge-text" class="text-xs text-indigo-100 mt-1">Log an activity to earn your first badge!</p>
           </div>
-          <div class="mt-4 pt-3 border-t border-white/20 flex justify-between items-center">
-            <span class="text-xs text-indigo-100">All-Time Total</span>
-            <span class="font-bold text-base" id="all-time-mins">0 mins</span>
+          <div class="mt-4 pt-3 border-t border-white/20 flex justify-between items-center text-xs">
+            <span class="text-indigo-100">All-Time Total:</span>
+            <span id="all-time-total" class="font-bold text-sm">0 mins</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Main Grid: F1 Form & F2/F3/F4 History -->
+    <!-- Lower Grid: Form on Left, Saved History on Right -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-      <!-- F1 & F3: Add / Edit Activity Form -->
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 h-fit">
-        <h2 id="form-title" class="text-lg font-bold text-slate-800 mb-4">Log Activity</h2>
-        <form id="activity-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+      <!-- F1 & F3: Add / Edit Activity Form + Bonus Timer -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 h-fit space-y-5">
+        <div>
+          <h2 id="form-heading" class="text-lg font-bold text-slate-900">Log New Activity</h2>
+          <p class="text-xs text-slate-500">Record your daily movement</p>
+        </div>
+
+        <!-- Bonus: Live Movement Timer -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase">Bonus: Live Timer</p>
+            <p id="timer-display" class="text-lg font-mono font-bold text-slate-800">00:00</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" id="timer-btn" onclick="toggleTimer()" class="text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg">
+              Start
+            </button>
+            <button type="button" onclick="useTimerMinutes()" class="text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-700 px-2.5 py-1.5 rounded-lg">
+              Use
+            </button>
+          </div>
+        </div>
+
+        <form id="activity-form" onsubmit="saveActivity(event)" class="space-y-4">
           <input type="hidden" id="edit-id" value="" />
 
           <div>
-            <label for="date" class="block text-xs font-semibold text-slate-600 mb-1">Date *</label>
-            <input type="date" id="date" required
+            <label for="input-date" class="block text-xs font-semibold text-slate-700 mb-1">Date *</label>
+            <input type="date" id="input-date" required
               class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
 
           <div>
-            <label for="activity" class="block text-xs font-semibold text-slate-600 mb-1">Activity *</label>
-            <select id="activity" required
+            <label for="input-activity" class="block text-xs font-semibold text-slate-700 mb-1">Activity *</label>
+            <select id="input-activity" required
               class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="Walking">🚶 Walking</option>
               <option value="Cycling">🚴 Cycling</option>
-              <option value="Sports">⚽ Sports (Cricket, Football, etc.)</option>
-              <option value="Running">🏃 Running / Jogging</option>
+              <option value="Sports">⚽ Sports</option>
+              <option value="Running">🏃 Running</option>
               <option value="Yoga / Stretching">🧘 Yoga / Stretching</option>
               <option value="Dancing">💃 Dancing</option>
               <option value="Other">⚡ Other</option>
@@ -133,14 +145,14 @@
           </div>
 
           <div>
-            <label for="minutes" class="block text-xs font-semibold text-slate-600 mb-1">Active Minutes *</label>
-            <input type="number" id="minutes" min="1" max="1440" placeholder="e.g., 30" required
+            <label for="input-minutes" class="block text-xs font-semibold text-slate-700 mb-1">Minutes *</label>
+            <input type="number" id="input-minutes" min="1" max="1440" placeholder="e.g. 30" required
               class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
 
           <div>
-            <label for="energy" class="block text-xs font-semibold text-slate-600 mb-1">Energy After (1 = Exhausted, 5 = Energized) *</label>
-            <select id="energy" required
+            <label for="input-energy" class="block text-xs font-semibold text-slate-700 mb-1">Energy After (1 to 5) *</label>
+            <select id="input-energy" required
               class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="5">5 — Super Energized ⚡</option>
               <option value="4" selected>4 — Good &amp; Fresh 😊</option>
@@ -150,14 +162,14 @@
             </select>
           </div>
 
-          <p id="form-error" class="text-xs text-red-600 font-medium hidden"></p>
+          <p id="error-msg" class="text-xs text-red-600 font-semibold hidden"></p>
 
-          <div class="flex gap-2 pt-1">
-            <button type="submit" id="submit-btn"
-              class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition shadow-sm">
-              Save Activity
+          <div class="flex gap-2">
+            <button type="submit" id="save-btn"
+              class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+              Add Activity
             </button>
-            <button type="button" id="cancel-edit-btn" onclick="resetForm()"
+            <button type="button" id="cancel-btn" onclick="cancelEdit()"
               class="hidden bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
               Cancel
             </button>
@@ -165,21 +177,7 @@
         </form>
       </section>
 
-      <!-- F2, F3, F4: Saved History & Filters -->
+      <!-- F2, F3, F4: Saved History & Filter Controls -->
       <section class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <h2 class="text-lg font-bold text-slate-800">Activity History</h2>
-          <span id="record-count" class="text-xs font-medium text-slate-500">0 records</span>
-        </div>
-
-        <!-- F4: Filter & Search Controls -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200 mb-4">
-          <div>
-            <label for="filter-category" class="block text-[11px] font-semibold text-slate-500 mb-1">Filter Activity</label>
-            <select id="filter-category" onchange="renderApp()"
-              class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
-              <option value="ALL">All Activities</option>
-              <option value="Walking">Walking</option>
-              <option value="Cycling">Cycling</option>
-              <option value="Sports">Sports</option>
-              <option value="Running">Running</option>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-slate-900">Saved History</h2>
